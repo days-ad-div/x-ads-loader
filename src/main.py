@@ -93,8 +93,9 @@ class Job:
     def period(self, tz: ZoneInfo) -> Tuple[date, date]:
         if settings.date_from and settings.date_to:
             return date.fromisoformat(settings.date_from), date.fromisoformat(settings.date_to)
-        yesterday = datetime.now(tz).date() - timedelta(days=1)
-        return yesterday - timedelta(days=settings.lookback_days - 1), yesterday
+        # 昨日までの N 日と当日（当日分は取得した時刻までの途中の値で、翌日の取り直しで確定する。2026-12-10 から）
+        today = datetime.now(tz).date()
+        return today - timedelta(days=settings.lookback_days), today
 
     # ---- 取得ログ ----
     def log(self, **row):

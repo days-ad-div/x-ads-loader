@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     # 取得するアカウント（カンマ区切り。空なら台帳の全アカウント）。ローカルで一部だけ試すとき用
     account_ids: str = ""
 
-    # 昨日までの N 日を毎日取り直す（設計書 1.15）
+    # 昨日までの N 日と当日を毎日取り直す（設計書 1.15。当日は 2026-12-10 から）
     lookback_days: int = 30
     # バックフィル・取り直し用。両方指定するとルックバックの代わりにこの期間を取る（YYYY-MM-DD）
     date_from: Optional[str] = None

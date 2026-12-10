@@ -38,7 +38,7 @@ X 広告（X Ads API v12）から、キャンペーン・広告グループ（li
 | `X_CONSUMER_KEY` / `X_CONSUMER_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` | — | X Ads API の認証情報（OAuth 1.0a。ad-account-registry・ad-monitor と同じ） |
 | `ACCOUNTS_TABLE` | `days-ad-data-pipeline.intermediate_prd.int_ad_accounts__latest` | 対象アカウントを引く台帳 |
 | `ACCOUNT_IDS` | （全アカウント） | 取得するアカウント（カンマ区切り）。ローカルで一部だけ試すとき用 |
-| `LOOKBACK_DAYS` | `30` | 昨日までの N 日を毎日取り直す |
+| `LOOKBACK_DAYS` | `30` | 昨日までの N 日と当日を毎日取り直す |
 | `DATE_FROM` / `DATE_TO` | — | バックフィル・取り直し用。両方指定するとこの期間を取る |
 | `MAX_DAYS_PER_JOB` | `45` | 1 本の非同期レポートの最大日数（タグ別の上限が 45 日） |
 | `ATTRIBUTION_LOOKBACK_DAYS` | `30` | 配信の有無（`active_entities`）を、期間の開始日の何日前から見るか |
@@ -78,6 +78,6 @@ gcloud auth login && gcloud auth application-default login
 | Secret Manager | `x-ads-loader-env` | `.env` のうち `X_*` の認証情報だけ。ジョブに `/secrets/env/.env` としてマウント |
 | Cloud Run ジョブ | `x-ads-loader-prd` | `source_prd` に書き込む。台帳（`intermediate_prd`）は読み取りだけ。タイムアウト 3 時間 |
 | Workflows | `invoke-x-ads-loader-prd` | ジョブを実行して完了まで待ち、失敗したら Slack に通知 |
-| Cloud Scheduler | `x-ads-loader-daily` | 毎日 5:30 JST に Workflows を起動 |
+| Cloud Scheduler | `x-ads-loader-daily` | 毎日 6:30 JST に Workflows を起動 |
 
 バックフィル・取り直しは、Workflows を引数付きで実行します: `gcloud workflows run invoke-x-ads-loader-prd --location=us-central1 --data='{"date_from": "2026-10-01", "date_to": "2026-11-19"}'`

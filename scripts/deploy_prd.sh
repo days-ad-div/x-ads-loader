@@ -70,8 +70,8 @@ gcloud workflows deploy $WORKFLOW --project=$P --location=$REGION \
   --source=workflows/invoke_x_ads_loader_prd.yaml --service-account=$INVOKER_SA \
   --labels=app=x-ads-loader
 
-SCHEDULE="30 5 * * *"
-echo "== 6. Cloud Scheduler: $SCHEDULER（毎日 5:30 JST。Adjust（5:00）の後、7:30 ごろの Dataform の前）"
+SCHEDULE="30 6 * * *"
+echo "== 6. Cloud Scheduler: $SCHEDULER（毎日 6:30 JST。当日分を多く取るため遅めにし、7:00 までに終える。Dataform は 7:30 ごろ）"
 if gcloud scheduler jobs describe $SCHEDULER --project=$P --location=$REGION >/dev/null 2>&1; then
   echo "   作成済みのため、スケジュールだけ更新"
   gcloud scheduler jobs update http $SCHEDULER --project=$P --location=$REGION \
